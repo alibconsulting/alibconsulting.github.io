@@ -30,20 +30,19 @@
   <p class="en">Get the free "Virtual committee" prompt to spot inconsistencies in your quantitative study before your defence.</p>
 
   <div class="card">
-    <form id="f" action="https://formspree.io/f/mnjryvbb" method="POST">
-      <input type="hidden" name="_subject" value="Jury virtuel : nouvelle inscription">
-      <label>Prénom / First name<input name="prenom" required></label>
-      <label>E-mail<input type="email" name="email" required></label>
+    <form id="f">
+      <label>Prénom / First name<input name="entry.813865529" required></label>
+      <label>E-mail<input type="email" name="entry.2103150488" required></label>
       <label>Niveau / Level
-        <select name="niveau" required>
+        <select name="entry.1901552629" required>
           <option value="">Choisir / Choose</option>
           <option>Master</option>
           <option>Doctorat / PhD</option>
           <option>Autre / Other</option>
         </select>
       </label>
-      <label>Ville / City<input name="ville" required></label>
-      <label class="check"><input type="checkbox" name="accord" value="oui" required>
+      <label>Ville / City<input name="entry.233588291" required></label>
+      <label class="check"><input type="checkbox" name="entry.657725532" value="J'accepte de recevoir par e-mail des conseils et des offres d'Ali Bezzaa, et je peux me désinscrire à tout moment. / I agree to receive tips and offers by email and can unsubscribe at any time." required>
         <span>J'accepte qu'Ali Bezzaa conserve ces informations pour m'envoyer par e-mail des conseils et des offres. Je peux me désinscrire ou demander leur suppression en répondant à un e-mail.<br>
         <span class="note">I agree to receive tips and offers by email. I can unsubscribe or ask for deletion at any time.</span></span>
       </label>
@@ -66,8 +65,7 @@
     const b = f.querySelector('button'), err = document.getElementById('erreur');
     b.disabled = true; err.textContent = '';
     try {
-      const r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{Accept:'application/json'}});
-      if (!r.ok) throw new Error();
+      await fetch('https://docs.google.com/forms/d/e/1FAIpQLSf4UPdhr_6_-dboeBVRil2pyQ7iUPsDwRB4pIViZZblOi0xSQ/formResponse', {method:'POST', mode:'no-cors', body:new FormData(f)});
       f.style.display = 'none';
       document.getElementById('merci').style.display = 'block';
     } catch {
